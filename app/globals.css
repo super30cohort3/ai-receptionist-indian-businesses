@@ -1,0 +1,16 @@
+@import "tailwindcss";
+@theme{--color-rose:#C98291;--color-dusty:#D9A0AA;--color-blush:#F5DDE0;--color-pale:#FCECEF;--color-cream:#FFF8F0;--color-deep:#9F596C;--color-ink:#383034}
+html{scroll-behavior:smooth}
+body{background:#FFF8F0;color:#383034;font-family:ui-rounded,"Nunito",system-ui,sans-serif}
+.btn{border-radius:999px;background:#C98291;color:#fff;padding:.8rem 1.6rem;font-weight:700;box-shadow:0 8px 20px #c9829166}
+.card{border-radius:2rem;background:#FCECEF;box-shadow:0 14px 34px #9f596c22}
+.field{width:100%;border:1px solid #D9A0AA;border-radius:1rem;padding:.65rem 1rem;background:#fff}
+@keyframes sway{0%,100%{transform:translateY(0) rotate(-.6deg)}50%{transform:translateY(-10px) rotate(.8deg)}}
+.sway{animation:sway 5s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.sway{animation:none}html{scroll-behavior:auto}}
+@keyframes hi{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+@keyframes hop{0%,40%,100%{transform:translateY(0)}20%{transform:translateY(-22px) scale(1.02)}}
+@keyframes bow{0%,100%{transform:none}50%{transform:rotate(4deg) scaleY(.97)}}
+.hi,.hop,.bow{transform-origin:bottom center}
+.hi{animation:hi 1.3s ease-in-out infinite}.hop{animation:hop 1.4s ease-in-out infinite}.bow{animation:bow 3.5s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.hi,.hop,.bow{animation:none}}
