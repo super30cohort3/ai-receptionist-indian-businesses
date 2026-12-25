@@ -4,6 +4,7 @@ import dynamic from "next/dynamic";
 import { useState } from "react";
 import VideoDemo from "@/components/VideoDemo";
 const HeroNixi = dynamic(() => import("@/components/HeroNixi"), { ssr: false });
+const FloatingNixi = dynamic(() => import("@/components/FloatingNixi"), { ssr: false });
 
 const Demo = dynamic(() => import("@/components/Demo"), { ssr: false });
 const features = [["📞","AI Call Reception","Answers incoming business calls 24/7."],["🗣️","Indian Language Support","Understands Hindi, English and Hinglish."],["📅","Smart Appointment Booking","Automatically checks availability and books appointments."],["💬","WhatsApp Confirmations","Sends booking confirmations and reminders."],["🔁","Missed Call Recovery","Helps businesses recover lost customers."],["🤝","Human Handover","Transfers complicated calls to a real person."]];
@@ -16,7 +17,8 @@ const Logo = () => <span className="flex items-center gap-2 text-2xl font-extrab
 
 export default function Home() {
   const [hello, setHello] = useState(false);
-  return <main className="overflow-x-hidden">
+  return <>
+  <main className="overflow-x-hidden">
     <nav className="sticky top-0 z-20 flex items-center justify-between bg-cream/90 px-5 py-3 backdrop-blur">
       <a href="#top"><Logo /></a>
       <div className="hidden gap-6 font-semibold md:flex"><a href="#features">Features</a><a href="#nixi">Nixi</a><a href="#demo">Demo</a><a href="#how">How it works</a></div>
@@ -53,5 +55,7 @@ export default function Home() {
         <div className="text-5xl drop-shadow-lg">{i}</div><p className="mt-3 font-bold">{n + 1}. {t}</p>{n < 3 && <span className="absolute -right-4 top-1/2 hidden text-2xl text-rose md:block">→</span>}</motion.li>)}</ol></section>
 
     <footer className="bg-blush p-6 text-center font-bold text-deep">NIVARA – Care. Anytime.</footer>
-  </main>;
+  </main>
+  <FloatingNixi />
+  </>;
 }
